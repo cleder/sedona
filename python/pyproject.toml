@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apache-sedona"
+version = "1.8.0"
+authors = [{name = "Apache Sedona", email = "dev@sedona.apache.org"}]
+license = {text = "Apache License v2.0"}
+description = "Apache Sedona is a cluster computing system for processing large-scale spatial data"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+]
+requires-python = ">=3.8"
+dependencies = ["attrs", "shapely>=1.7.0"]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[project.urls]
+Homepage = "https://sedona.apache.org"
+Documentation = "https://sedona.apache.org"
+"Source code" = "https://github.com/apache/sedona"
+"Bug Reports" = "https://issues.apache.org/jira/projects/SEDONA"
+
+[project.optional-dependencies]
+spark = ["pyspark>=2.3.0"]
+pydeck-map = ["geopandas", "pydeck==0.8.0"]
+kepler-map = ["geopandas", "keplergl==0.3.2"]
+flink = ["apache-flink>=1.19.0"]
+db = ["sedonadb[geopandas]"]
+all = [
+    "pyspark>=2.3.0",
+    "geopandas",
+    "pydeck==0.8.0",
+    "keplergl==0.3.2",
+    "rasterio>=1.2.10",
+]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+exclude = ["*.tests"] # *.tests.*; tests.*; tests
+namespaces = false
